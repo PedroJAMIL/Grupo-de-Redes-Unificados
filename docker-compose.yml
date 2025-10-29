@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  db:
+    image: mariadb:10.5
+    restart: unless-stopped
+    command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+      MYSQL_PASSWORD: nextcloud
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+    volumes:
+      - db_data:/var/lib/mysql
+
+  redis:
+    image: redis:6.2-alpine
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+
+  app:
+    image: nextcloud:31.0.6
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      # Mount your local nextcloud source so the container uses your files
+      - ./nextcloud:/var/www/html:cached
+    environment:
+      MYSQL_HOST: db
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: nextcloud
+    depends_on:
+      - db
+      - redis
+
+volumes:
+  db_data:
+  redis_data:

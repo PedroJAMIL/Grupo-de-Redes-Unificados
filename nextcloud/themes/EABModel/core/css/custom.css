@@ -1,0 +1,16 @@
+/* Custom CSS for EABModel theme - simple adjustments for logo sizing */
+#logo, .header-logo img {
+  height: 36px;
+  width: auto;
+}
+
+/* Header wide logo */
+.header-wide-logo img {
+  height: 40px;
+  width: auto;
+}
+
+/* Additional small tweaks */
+body {
+  --nc-primary: #2b7bb9;
+}
